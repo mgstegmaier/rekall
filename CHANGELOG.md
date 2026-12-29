@@ -4,6 +4,10 @@ The changes that affect an installed Rekall, newest first. Rekall has no version
 
 To upgrade, run `git pull` and then `bash install.sh` in the rekall folder (see "Upgrading" in the README). An entry marked **Re-run install.sh** changes something the installer writes outside the repo, such as the Claude Code hooks, the Claude Desktop MCP entry, or the venv packages, so `git pull` alone doesn't pick it up.
 
+## 2026-12-29
+
+- The wiki skill's `SKILL.md` shrank from 321 to about 100 lines, so every ingest batch and every `/wiki` call loads less. The bootstrap commands, the Plan mode procedure, and the page-format and property reference moved into `skills/wiki/references/`, which `SKILL.md` names. Behavior is unchanged. **Delete `~/.claude/skills/wiki`, then re-run install.sh** to get the new copy.
+
 ## 2026-11-24
 
 - New, optional, macOS only: a Wispr Flow meeting sweep, `scripts/wispr-sweep.py`. Run **`bash install.sh --with-wispr`** to schedule `com.rekall.wispr-sweep` weekdays at :45, 07:45 to 17:45. It reads meetings through the `wispr-flow` MCP server (add it at user scope and sign in first) with a headless Haiku call that has only the `search_meetings` and `get_meeting` tools, then works like the Granola sweep: a matching Fathom note gets one `## Wispr Flow notes` section, anything else becomes a new `source: wispr-flow` note. State is `wispr-state.json`; no Monday push. Flags: `--hours` (default 48), `--since`, `--dry-run`, `--no-wiki`.
